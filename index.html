@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v4.1</span></div>
+  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v4.2</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
@@ -55,10 +55,8 @@
       </div>
       <div id="syncPanel" style="display:none;gap:8px">
         <div class="rw">
-          <input type="text" id="syncCode" readonly style="font-family:monospace;font-size:1.05rem;letter-spacing:1.5px;font-weight:700;background:#f9fafb;text-align:center"/>
-          <button class="bg" onclick="copySyncCode()">📋</button>
-          <button class="bg" onclick="pasteSyncCode()">📥</button>
-          <button class="bbl" onclick="syncNow(true)">🔄</button>
+          <input type="text" id="syncCode" maxlength="11" placeholder="XXX-XXX-XXX" style="font-family:monospace;font-size:1.05rem;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;text-align:center" oninput="fmtSyncCode(this)"/>
+          <button class="bbl" onclick="applySyncCode()">🔄</button>
         </div>
         <small style="color:#6b7280" id="lblSyncHint"></small>
         <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
