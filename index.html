@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v2.6</span></div>
+  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v2.7</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
@@ -34,13 +34,22 @@
   </div>
   <div id="gWrap" style="display:none;margin-top:10px">
     <div class="setb">
-      <div style="font-size:.85rem;font-weight:700">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
+      <div style="font-size:.85rem;font-weight:700">☁️ Cloud-Sync & Tablet/Handy-Kopplung</div>
+      <div class="rw">
+        <input type="text" id="syncCode" placeholder="Sync-Code (z.B. LEGO-8492)" style="font-family:monospace;font-weight:700;text-transform:uppercase" onchange="changeSyncCode(this.value)"/>
+        <button class="bbl" onclick="syncNow(true)">🔄 Abgleichen</button>
+      </div>
+      <div class="rw">
+        <button class="bg" style="flex:1" onclick="toggleQr()">📱 QR-Code zum Koppeln anzeigen</button>
+      </div>
+      <div id="qrBox" class="qrb"><img id="qrImg"/><small style="color:#4b5563">Mit Kamera vom Tablet/Handy scannen – übernimmt Code & Daten automatisch.</small></div>
+      <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
+      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
       <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
       <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔑 Rebrickable API-Key</div>
       <input type="password" id="apiKey" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim()"/>
-      <small style="color:#6b7280">Wird automatisch lokal im Browser gespeichert.</small>
-      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">💾 Backup & Wiederherstellung</div>
-      <div class="rw"><button class="bbl" style="flex:1" onclick="exportBackup()">💾 Backup speichern</button><button class="bg" style="flex:1" onclick="impFile.click()">📂 Backup laden</button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
+      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">💾 Lokales Datei-Backup</div>
+      <div class="rw"><button class="bg" style="flex:1" onclick="exportBackup()">💾 Export (.json)</button><button class="bg" style="flex:1" onclick="impFile.click()">📂 Import (.json)</button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
     </div>
   </div>
   <div id="amzBox" class="amz"><div><b id="amzTxt">Set auf Amazon ansehen</b><br><small style="color:#6b7280">Anzeige • Affiliate-Link</small></div><a id="amzLnk" href="#" target="_blank" rel="nofollow sponsored noopener">🛒 Bei Amazon öffnen</a></div>
