@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v3.2</span></div>
+  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v3.3</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
@@ -32,10 +32,11 @@
     <div style="font-size:.75rem;color:#6b7280;margin-bottom:8px;text-align:right">a = Anzeige / Affiliate-Link (Amazon.de)</div>
     <div id="sLst"></div>
   </div>
-  <div id="gWrap" style="display:none;margin-top:10px">
+  <div id="gWrap" style="display:none;margin-top:10px;gap:10px">
     <div class="setb">
-      <div class="rw" style="justify-content:space-between">
-        <span style="font-size:.85rem;font-weight:700">☁️ Cloud-Sync aktivieren</span>
+      <div style="font-size:.9rem;font-weight:800">💾 Backup & Cloud-Sync</div>
+      <div class="rw" style="justify-content:space-between;border-top:1px solid #f3f4f6;padding-top:6px">
+        <span style="font-size:.84rem;font-weight:600">☁️ Cloud-Sync aktivieren</span>
         <label class="sw"><input type="checkbox" id="syncEn" onchange="toggleSync(this.checked)"/><span></span></label>
       </div>
       <div id="syncPanel" style="display:none;gap:8px">
@@ -45,15 +46,20 @@
           <button class="bg" onclick="pasteSyncCode()" title="Code von anderem Gerät übernehmen">📥</button>
           <button class="bbl" onclick="syncNow(true)" title="Jetzt abgleichen">🔄</button>
         </div>
-        <small style="color:#6b7280">Vom System erzeugter 9-stelliger Schlüssel (XXX-XXX-XXX). Mit 📋 kopieren und auf dem zweiten Gerät über 📥 einfügen.</small>
+        <small style="color:#6b7280">9-stelliger System-Schlüssel (XXX-XXX-XXX). Mit 📋 kopieren und auf dem zweiten Gerät über 📥 einfügen.</small>
         <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
       </div>
-      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
-      <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
-      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔑 Rebrickable API-Key</div>
-      <input type="password" id="apiKey" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim()"/>
-      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">💾 Lokales Datei-Backup</div>
+      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:2px;font-size:.82rem;font-weight:700;color:#4b5563">Lokale Datei-Sicherung</div>
       <div class="rw"><button class="bg" style="flex:1" onclick="exportBackup()">💾 Export (.json)</button><button class="bg" style="flex:1" onclick="impFile.click()">📂 Import (.json)</button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
+    </div>
+    <div class="setb">
+      <div style="font-size:.9rem;font-weight:800">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
+      <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
+    </div>
+    <div class="setb">
+      <div style="font-size:.9rem;font-weight:800">🔑 Rebrickable API-Key</div>
+      <input type="password" id="apiKey" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim()"/>
+      <small style="color:#6b7280">Wird nur lokal im Browser gespeichert.</small>
     </div>
   </div>
   <div id="amzBox" class="amz"><div><b id="amzTxt">Set auf Amazon ansehen</b><br><small style="color:#6b7280">Anzeige • Affiliate-Link</small></div><a id="amzLnk" href="#" target="_blank" rel="nofollow sponsored noopener">🛒 Bei Amazon öffnen</a></div>
