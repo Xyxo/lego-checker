@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v2.8</span></div>
+  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v2.9</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
@@ -34,16 +34,13 @@
   </div>
   <div id="gWrap" style="display:none;margin-top:10px">
     <div class="setb">
-      <div style="font-size:.85rem;font-weight:700">☁️ Cloud-Sync & Tablet/Handy-Kopplung</div>
+      <div style="font-size:.85rem;font-weight:700">☁️ Cloud-Sync (5-stelliger Code für alle Geräte)</div>
       <div class="rw">
-        <input type="text" id="syncCode" placeholder="Sync-Code (z.B. LEGO-8492)" style="font-family:monospace;font-weight:700;text-transform:uppercase" onchange="changeSyncCode(this.value)"/>
+        <input type="text" id="syncCode" maxlength="5" placeholder="z.B. A7K9X" style="font-family:monospace;font-size:1.1rem;letter-spacing:2px;font-weight:700;text-transform:uppercase;text-align:center" onchange="changeSyncCode(this.value)"/>
+        <button class="bg" onclick="newSyncCode()" title="Neuen Zufallscode erzeugen">🎲</button>
         <button class="bbl" onclick="syncNow(true)">🔄 Abgleichen</button>
       </div>
-      <div class="rw">
-        <button class="bg" style="flex:1" onclick="toggleQr()">📱 QR-Code anzeigen</button>
-        <button class="bg" style="flex:1" onclick="copySyncLink()">🔗 Link kopieren</button>
-      </div>
-      <div id="qrBox" class="qrb"><div id="qrDraw"></div><small style="color:#4b5563">Mit Kamera vom Tablet/Handy scannen – übernimmt Code & Daten automatisch.</small></div>
+      <small style="color:#6b7280">Gleichen 5-stelligen Code auf PC, Tablet & Handy eintragen.</small>
       <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
       <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
       <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
@@ -55,7 +52,6 @@
   </div>
   <div id="amzBox" class="amz"><div><b id="amzTxt">Set auf Amazon ansehen</b><br><small style="color:#6b7280">Anzeige • Affiliate-Link</small></div><a id="amzLnk" href="#" target="_blank" rel="nofollow sponsored noopener">🛒 Bei Amazon öffnen</a></div>
 </div>
-<script src="https://jsdelivr.net"></script>
 <script src="app.js"></script>
 </body>
 </html>
