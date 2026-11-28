@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v3.10</span></div>
+  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v4.0</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
@@ -16,17 +16,19 @@
     <div class="tbs">
       <button class="tb on" id="tM" onclick="setTab('miss')"></button>
       <button class="tb" id="tD" onclick="setTab('done')"></button>
+      <button class="tb" id="tA" onclick="setTab('allm')"></button>
       <button class="tb" id="tS" onclick="setTab('sets')"></button>
       <button class="tb sm" id="tG" onclick="setTab('set')" title="Settings">⚙️</button>
     </div>
     <div class="allr" id="allBox"><button class="ball" id="bAll" onclick="clickAllBtn()">✓</button><span class="allt" id="tAll"></span></div>
     <div class="allr" id="rstBox" style="display:none"><button class="ball" id="bRst" onclick="clickRstBtn()">↺</button><span class="allt" id="tRst"></span></div>
-    <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;render()"><option value="ALL">🎨 All</option></select></div>
+    <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;tab==='allm'?renderAllMiss():render()"><option value="ALL">🎨 All</option></select></div>
   </div>
   <div id="bn" class="bn"><a id="bnAmz" class="amz-big" href="#" target="_blank" rel="nofollow sponsored noopener"></a><img id="bI" onclick="openZoom(bI.src,bT.textContent,bM.textContent)"/><div style="flex:1;min-width:0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px"><h2 id="bT"></h2><button class="zbtn" id="btnSetZoom" onclick="openZoom(bI.src,bT.textContent,bM.textContent)">🔍</button></div><small id="bM" style="color:#6b7280"></small></div></div>
   <div id="ntBox" class="ntb"><textarea id="setNote" oninput="saveNote(this.value)"></textarea></div>
   <div id="er" class="er"></div>
   <div class="st" id="sBar"><span id="cnt"></span><span id="sTit"></span></div>
+  <div id="allSyncBar" style="display:none;margin-bottom:8px"><button class="bg" style="width:100%" id="btnCacheAll" onclick="cacheAllSets()"></button></div>
   <div id="gd" class="gd"></div>
   <div id="sWrap" style="display:none;margin-top:10px">
     <div id="adDisc" style="font-size:.75rem;color:#6b7280;margin-bottom:8px;text-align:right"></div>
