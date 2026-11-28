@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v2.9</span></div>
+  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v3.2</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
@@ -34,14 +34,20 @@
   </div>
   <div id="gWrap" style="display:none;margin-top:10px">
     <div class="setb">
-      <div style="font-size:.85rem;font-weight:700">☁️ Cloud-Sync (5-stelliger Code für alle Geräte)</div>
-      <div class="rw">
-        <input type="text" id="syncCode" maxlength="5" placeholder="z.B. A7K9X" style="font-family:monospace;font-size:1.1rem;letter-spacing:2px;font-weight:700;text-transform:uppercase;text-align:center" onchange="changeSyncCode(this.value)"/>
-        <button class="bg" onclick="newSyncCode()" title="Neuen Zufallscode erzeugen">🎲</button>
-        <button class="bbl" onclick="syncNow(true)">🔄 Abgleichen</button>
+      <div class="rw" style="justify-content:space-between">
+        <span style="font-size:.85rem;font-weight:700">☁️ Cloud-Sync aktivieren</span>
+        <label class="sw"><input type="checkbox" id="syncEn" onchange="toggleSync(this.checked)"/><span></span></label>
       </div>
-      <small style="color:#6b7280">Gleichen 5-stelligen Code auf PC, Tablet & Handy eintragen.</small>
-      <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
+      <div id="syncPanel" style="display:none;gap:8px">
+        <div class="rw">
+          <input type="text" id="syncCode" readonly style="font-family:monospace;font-size:1.05rem;letter-spacing:1.5px;font-weight:700;background:#f9fafb;text-align:center"/>
+          <button class="bg" onclick="copySyncCode()" title="Code kopieren">📋</button>
+          <button class="bg" onclick="pasteSyncCode()" title="Code von anderem Gerät übernehmen">📥</button>
+          <button class="bbl" onclick="syncNow(true)" title="Jetzt abgleichen">🔄</button>
+        </div>
+        <small style="color:#6b7280">Vom System erzeugter 9-stelliger Schlüssel (XXX-XXX-XXX). Mit 📋 kopieren und auf dem zweiten Gerät über 📥 einfügen.</small>
+        <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
+      </div>
       <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
       <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
       <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:4px;font-size:.85rem;font-weight:700">🔑 Rebrickable API-Key</div>
