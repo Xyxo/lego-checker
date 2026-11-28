@@ -2,64 +2,76 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>LEGO Teile-Checker</title>
+<title>LEGO Part Checker</title>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1>🧱 LEGO Teile-Checker</h1><span class="ver">v3.5</span></div>
+  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v3.6</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
-      <button class="br" onclick="loadParts()">Laden</button>
+      <button class="br" id="btnLoad" onclick="loadParts()">Laden</button>
     </div>
     <div class="tbs">
-      <button class="tb on" id="tM" onclick="setTab('miss')">🔍 Gesucht (<span id="cM">0</span>)</button>
-      <button class="tb" id="tD" onclick="setTab('done')">✅ Gefunden (<span id="cD">0</span>)</button>
-      <button class="tb" id="tS" onclick="setTab('sets')">📚 Sets (<span id="cS">0</span>)</button>
-      <button class="tb sm" id="tG" onclick="setTab('set')" title="Einstellungen">⚙️</button>
+      <button class="tb on" id="tM" onclick="setTab('miss')"></button>
+      <button class="tb" id="tD" onclick="setTab('done')"></button>
+      <button class="tb" id="tS" onclick="setTab('sets')"></button>
+      <button class="tb sm" id="tG" onclick="setTab('set')" title="Settings">⚙️</button>
     </div>
-    <div class="allr" id="allBox"><button class="ball" id="bAll" onclick="clickAllBtn()">✓</button><span class="allt" id="tAll">Alle als gefunden markieren</span></div>
-    <div class="allr" id="rstBox" style="display:none"><button class="ball" id="bRst" onclick="clickRstBtn()">↺</button><span class="allt" id="tRst">Set zurücksetzen (alle wieder auf gesucht)</span></div>
-    <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;render()"><option value="ALL">🎨 Alle</option></select></div>
+    <div class="allr" id="allBox"><button class="ball" id="bAll" onclick="clickAllBtn()">✓</button><span class="allt" id="tAll"></span></div>
+    <div class="allr" id="rstBox" style="display:none"><button class="ball" id="bRst" onclick="clickRstBtn()">↺</button><span class="allt" id="tRst"></span></div>
+    <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;render()"><option value="ALL">🎨 All</option></select></div>
   </div>
-  <div id="bn" class="bn"><a id="bnAmz" class="amz-big" href="#" target="_blank" rel="nofollow sponsored noopener" title="Bei Amazon ansehen (Anzeige)"></a><img id="bI" onclick="openZoom(bI.src,bT.textContent,bM.textContent)"/><div style="flex:1;min-width:0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px"><h2 id="bT"></h2><button class="zbtn" onclick="openZoom(bI.src,bT.textContent,bM.textContent)" title="Set-Bild vergrößern">🔍</button></div><small id="bM" style="color:#6b7280"></small></div></div>
-  <div id="ntBox" class="ntb"><textarea id="setNote" placeholder="📝 Notiz zu diesem Set (z. B. Karton fehlt, Tüte 2 offen, fehlende Teile...)" oninput="saveNote(this.value)"></textarea></div>
+  <div id="bn" class="bn"><a id="bnAmz" class="amz-big" href="#" target="_blank" rel="nofollow sponsored noopener"></a><img id="bI" onclick="openZoom(bI.src,bT.textContent,bM.textContent)"/><div style="flex:1;min-width:0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px"><h2 id="bT"></h2><button class="zbtn" id="btnSetZoom" onclick="openZoom(bI.src,bT.textContent,bM.textContent)">🔍</button></div><small id="bM" style="color:#6b7280"></small></div></div>
+  <div id="ntBox" class="ntb"><textarea id="setNote" oninput="saveNote(this.value)"></textarea></div>
   <div id="er" class="er"></div>
-  <div class="st" id="sBar"><span id="cnt">Bereit</span><span id="sTit"></span></div>
+  <div class="st" id="sBar"><span id="cnt"></span><span id="sTit"></span></div>
   <div id="gd" class="gd"></div>
   <div id="sWrap" style="display:none;margin-top:10px">
-    <div style="font-size:.75rem;color:#6b7280;margin-bottom:8px;text-align:right">a = Anzeige / Affiliate-Link (Amazon.de)</div>
+    <div id="adDisc" style="font-size:.75rem;color:#6b7280;margin-bottom:8px;text-align:right"></div>
     <div id="sLst"></div>
   </div>
   <div id="gWrap" style="display:none;margin-top:10px;gap:10px">
     <div class="setb">
-      <div style="font-size:.9rem;font-weight:800">💾 Backup & Cloud-Sync</div>
+      <div style="font-size:.9rem;font-weight:800" id="lblLang">🌐 Sprache & Amazon-Region</div>
+      <select id="langSel" onchange="changeLang(this.value)">
+        <option value="de">🇩🇪 Deutsch (Amazon.de)</option>
+        <option value="en-US">🇺🇸 English – US (Amazon.com)</option>
+        <option value="en-GB">🇬🇧 English – UK (Amazon.co.uk)</option>
+        <option value="fr">🇫🇷 Français (Amazon.fr)</option>
+        <option value="es">🇪🇸 Español (Amazon.es)</option>
+        <option value="it">🇮🇹 Italiano (Amazon.it)</option>
+        <option value="nl">🇳🇱 Nederlands (Amazon.nl)</option>
+      </select>
+    </div>
+    <div class="setb">
+      <div style="font-size:.9rem;font-weight:800" id="lblSyncTitle">💾 Backup & Cloud-Sync</div>
       <div class="rw" style="justify-content:space-between;border-top:1px solid #f3f4f6;padding-top:6px">
-        <span style="font-size:.84rem;font-weight:600">☁️ Cloud-Sync aktivieren</span>
+        <span style="font-size:.84rem;font-weight:600" id="lblSyncEn">☁️ Cloud-Sync aktivieren</span>
         <label class="sw"><input type="checkbox" id="syncEn" onchange="toggleSync(this.checked)"/><span></span></label>
       </div>
       <div id="syncPanel" style="display:none;gap:8px">
         <div class="rw">
           <input type="text" id="syncCode" readonly style="font-family:monospace;font-size:1.05rem;letter-spacing:1.5px;font-weight:700;background:#f9fafb;text-align:center"/>
-          <button class="bg" onclick="copySyncCode()" title="Code kopieren">📋</button>
-          <button class="bg" onclick="pasteSyncCode()" title="Code von anderem Gerät übernehmen">📥</button>
-          <button class="bbl" onclick="syncNow(true)" title="Jetzt abgleichen">🔄</button>
+          <button class="bg" onclick="copySyncCode()">📋</button>
+          <button class="bg" onclick="pasteSyncCode()">📥</button>
+          <button class="bbl" onclick="syncNow(true)">🔄</button>
         </div>
-        <small style="color:#6b7280">9-stelliger System-Schlüssel (XXX-XXX-XXX). Mit 📋 kopieren und auf dem zweiten Gerät über 📥 einfügen.</small>
+        <small style="color:#6b7280" id="lblSyncHint"></small>
         <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
       </div>
-      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:2px;font-size:.82rem;font-weight:700;color:#4b5563">Lokale Datei-Sicherung</div>
-      <div class="rw"><button class="bg" style="flex:1" onclick="exportBackup()">💾 Export (.json)</button><button class="bg" style="flex:1" onclick="impFile.click()">📂 Import (.json)</button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
+      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:2px;font-size:.82rem;font-weight:700;color:#4b5563" id="lblLocalBk"></div>
+      <div class="rw"><button class="bg" style="flex:1" id="btnExp" onclick="exportBackup()"></button><button class="bg" style="flex:1" id="btnImp" onclick="impFile.click()"></button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
     </div>
     <div class="setb">
-      <div style="font-size:.9rem;font-weight:800">🔍 Lupen-Vergrößerung (<span id="zVal">250</span>%)</div>
+      <div style="font-size:.9rem;font-weight:800"><span id="lblZoom">🔍 Lupen-Vergrößerung</span> (<span id="zVal">250</span>%)</div>
       <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
     </div>
     <div class="setb">
-      <div style="font-size:.9rem;font-weight:800">🔑 Rebrickable API-Key</div>
+      <div style="font-size:.9rem;font-weight:800" id="lblApi">🔑 Rebrickable API-Key</div>
       <input type="password" id="apiKey" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim()"/>
-      <small style="color:#6b7280">Wird nur lokal im Browser gespeichert.</small>
+      <small style="color:#6b7280" id="lblApiHint"></small>
     </div>
   </div>
 </div>
