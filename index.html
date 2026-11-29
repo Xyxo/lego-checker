@@ -3,35 +3,35 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>LEGO Part Checker</title>
-<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="style.css?v=49"/>
 </head>
 <body>
 <div class="w">
-  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v4.5</span></div>
+  <div class="hdr"><h1 id="appTitle">🧱 LEGO Teile-Checker</h1><span class="ver">v4.9</span></div>
   <div class="bx">
     <div class="rw">
       <input type="text" id="setNum" placeholder="Set-Nr. (z.B. 70670-1)" onkeydown="if(event.key==='Enter')loadParts()"/>
       <button class="br" id="btnLoad" onclick="loadParts()">Laden</button>
     </div>
     <div class="tbs">
-      <button class="tb on" id="tM" onclick="setTab('miss')"></button>
-      <button class="tb" id="tD" onclick="setTab('done')"></button>
-      <button class="tb" id="tA" onclick="setTab('allm')"></button>
-      <button class="tb" id="tS" onclick="setTab('sets')"></button>
+      <button class="tb on" id="tM" onclick="setTab('miss')">🔍 Gesucht (<span id="cM">0</span>)</button>
+      <button class="tb" id="tD" onclick="setTab('done')">✅ Gefunden (<span id="cD">0</span>)</button>
+      <button class="tb" id="tA" onclick="setTab('allm')">🌐 Alle (<span id="cA">0</span>)</button>
+      <button class="tb" id="tS" onclick="setTab('sets')">📚 Sets (<span id="cS">0</span>)</button>
       <button class="tb sm" id="tG" onclick="setTab('set')" title="Settings">⚙️</button>
     </div>
-    <div class="allr" id="allBox"><button class="ball" id="bAll" onclick="clickAllBtn()">✓</button><span class="allt" id="tAll"></span></div>
-    <div class="allr" id="rstBox" style="display:none"><button class="ball" id="bRst" onclick="clickRstBtn()">↺</button><span class="allt" id="tRst"></span></div>
-    <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;tab==='allm'?renderAllMiss():render()"><option value="ALL">🎨 All</option></select></div>
+    <div class="allr" id="allBox"><button class="ball" id="bAll" onclick="clickAllBtn()">✓</button><span class="allt" id="tAll">Alle als gefunden markieren</span></div>
+    <div class="allr" id="rstBox" style="display:none"><button class="ball" id="bRst" onclick="clickRstBtn()">↺</button><span class="allt" id="tRst">Set zurücksetzen</span></div>
+    <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;tab==='allm'?renderAllMiss():render()"><option value="ALL">🎨 Alle</option></select></div>
   </div>
   <div id="bn" class="bn"><a id="bnAmz" class="amz-big" href="#" target="_blank" rel="nofollow sponsored noopener"></a><img id="bI" onclick="openZoom(bI.src,bT.textContent,bM.textContent)"/><div style="flex:1;min-width:0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px"><h2 id="bT"></h2><div style="display:flex;gap:4px;flex-shrink:0"><button class="zbtn" id="btnLock" onclick="toggleSetLock()">🔓</button><button class="zbtn" id="btnSetZoom" onclick="openZoom(bI.src,bT.textContent,bM.textContent)">🔍</button></div></div><small id="bM" style="color:#6b7280"></small></div></div>
   <div id="ntBox" class="ntb"><textarea id="setNote" oninput="saveNote(this.value)"></textarea></div>
   <div id="er" class="er"></div>
-  <div class="st" id="sBar"><span id="cnt"></span><span id="sTit"></span></div>
-  <div id="allSyncBar" style="display:none;margin-bottom:8px"><button class="bg" style="width:100%" id="btnCacheAll" onclick="cacheAllSets()"></button></div>
+  <div class="st" id="sBar"><span id="cnt">Bereit</span><span id="sTit"></span></div>
+  <div id="allSyncBar" style="display:none;margin-bottom:8px"><button class="bg" style="width:100%" id="btnCacheAll" onclick="cacheAllSets()">🔄 Fehlende Teile aus allen Sets aktualisieren</button></div>
   <div id="gd" class="gd"></div>
   <div id="sWrap" style="display:none;margin-top:10px">
-    <div id="adDisc" style="font-size:.75rem;color:#6b7280;margin-bottom:8px;text-align:right"></div>
+    <div id="adDisc" style="font-size:.75rem;color:#6b7280;margin-bottom:8px;text-align:right">a = Anzeige / Affiliate-Link (Amazon.de)</div>
     <div id="sLst"></div>
   </div>
   <div id="gWrap" style="display:none;margin-top:10px;gap:10px">
@@ -55,28 +55,34 @@
       </div>
       <div id="syncPanel" style="display:none;gap:8px">
         <div class="rw">
-          <input type="text" id="syncCode" maxlength="11" placeholder="XXX-XXX-XXX" style="font-family:monospace;font-size:1.05rem;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;text-align:center" oninput="fmtSyncCode(this)"/>
-          <button class="bbl" onclick="applySyncCode()">🔄</button>
+          <input type="text" id="syncCode" readonly style="font-family:monospace;font-size:1.05rem;letter-spacing:1.5px;font-weight:700;background:#f9fafb;text-align:center"/>
+          <button class="bg" onclick="copySyncCode()">📋</button>
+          <button class="bg" onclick="pasteSyncCode()">📥</button>
+          <button class="bbl" onclick="syncNow(true)">🔄</button>
         </div>
-        <small style="color:#6b7280" id="lblSyncHint"></small>
+        <small style="color:#6b7280" id="lblSyncHint">Gib diesen 9-stelligen Code auf einem weiteren Gerät ein, um deine Sets zu synchronisieren.</small>
         <div id="syncSt" style="font-size:.8rem;color:#6b7280"></div>
       </div>
-      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:2px;font-size:.82rem;font-weight:700;color:#4b5563" id="lblLocalBk"></div>
-      <div class="rw"><button class="bg" style="flex:1" id="btnExp" onclick="exportBackup()"></button><button class="bg" style="flex:1" id="btnImp" onclick="impFile.click()"></button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
+      <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:2px;font-size:.82rem;font-weight:700;color:#4b5563" id="lblLocalBk">Lokale Datei-Sicherung</div>
+      <div class="rw"><button class="bg" style="flex:1" id="btnExp" onclick="exportBackup()">💾 Export (.json)</button><button class="bg" style="flex:1" id="btnImp" onclick="impFile.click()">📂 Import (.json)</button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
     </div>
-        <div class="setb">
+    <div class="setb">
+      <div style="font-size:.9rem;font-weight:800"><span id="lblZoom">🔍 Lupen-Vergrößerung</span> (<span id="zVal">250</span>%)</div>
+      <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
+    </div>
+    <div class="setb">
       <div style="font-size:.9rem;font-weight:800" id="lblApi">🔑 Rebrickable API-Key</div>
       <div class="rw">
         <input type="text" id="apiKey" style="font-family:monospace;font-size:.88rem" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim();apiSt.textContent=''"/>
-        <button class="bbl" id="btnChkApi" onclick="checkApiKey()"></button>
+        <button class="bbl" id="btnChkApi" onclick="checkApiKey()">✓ Prüfen</button>
       </div>
-      <small style="color:#6b7280"><span id="lblApiHint"></span> (<a href="https://rebrickable.com" target="_blank" rel="noopener" id="lnkApiGet" style="color:#2563eb"></a>)</small>
+      <small style="color:#6b7280"><span id="lblApiHint">Wird nur lokal im Browser gespeichert.</span> (<a href="https://rebrickable.com" target="_blank" rel="noopener" id="lnkApiGet" style="color:#2563eb">Kostenlosen Key bei Rebrickable erstellen ↗</a>)</small>
       <div id="apiSt" style="font-size:.8rem;color:#6b7280"></div>
     </div>
   </div>
 </div>
-<script src="lang.js"></script>
-<script src="all.js"></script>
-<script src="app.js"></script>
+<script src="lang.js?v=49"></script>
+<script src="all.js?v=49"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>
