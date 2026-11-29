@@ -24,7 +24,7 @@
     <div class="allr" id="rstBox" style="display:none"><button class="ball" id="bRst" onclick="clickRstBtn()">↺</button><span class="allt" id="tRst"></span></div>
     <div class="rw" id="fRow"><select id="cFil" onchange="sCol=this.value;tab==='allm'?renderAllMiss():render()"><option value="ALL">🎨 All</option></select></div>
   </div>
-  <div id="bn" class="bn"><a id="bnAmz" class="amz-big" href="#" target="_blank" rel="nofollow sponsored noopener"></a><img id="bI" onclick="openZoom(bI.src,bT.textContent,bM.textContent)"/><div style="flex:1;min-width:0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px"><h2 id="bT"></h2><button class="zbtn" id="btnSetZoom" onclick="openZoom(bI.src,bT.textContent,bM.textContent)">🔍</button></div><small id="bM" style="color:#6b7280"></small></div></div>
+  <div id="bn" class="bn"><a id="bnAmz" class="amz-big" href="#" target="_blank" rel="nofollow sponsored noopener"></a><img id="bI" onclick="openZoom(bI.src,bT.textContent,bM.textContent)"/><div style="flex:1;min-width:0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px"><h2 id="bT"></h2><div style="display:flex;gap:4px;flex-shrink:0"><button class="zbtn" id="btnLock" onclick="toggleSetLock()">🔓</button><button class="zbtn" id="btnSetZoom" onclick="openZoom(bI.src,bT.textContent,bM.textContent)">🔍</button></div></div><small id="bM" style="color:#6b7280"></small></div></div>
   <div id="ntBox" class="ntb"><textarea id="setNote" oninput="saveNote(this.value)"></textarea></div>
   <div id="er" class="er"></div>
   <div class="st" id="sBar"><span id="cnt"></span><span id="sTit"></span></div>
@@ -64,14 +64,14 @@
       <div style="border-top:1px solid #e5e7eb;padding-top:8px;margin-top:2px;font-size:.82rem;font-weight:700;color:#4b5563" id="lblLocalBk"></div>
       <div class="rw"><button class="bg" style="flex:1" id="btnExp" onclick="exportBackup()"></button><button class="bg" style="flex:1" id="btnImp" onclick="impFile.click()"></button><input type="file" id="impFile" style="display:none" onchange="importBackup(this)"/></div>
     </div>
-    <div class="setb">
-      <div style="font-size:.9rem;font-weight:800"><span id="lblZoom">🔍 Lupen-Vergrößerung</span> (<span id="zVal">250</span>%)</div>
-      <div class="rw"><span style="font-size:.8rem;color:#6b7280">100%</span><input type="range" id="zRange" min="100" max="400" step="25" value="250" oninput="setZoom(this.value)"/><span style="font-size:.8rem;color:#6b7280">400%</span></div>
-    </div>
-    <div class="setb">
+        <div class="setb">
       <div style="font-size:.9rem;font-weight:800" id="lblApi">🔑 Rebrickable API-Key</div>
-      <input type="password" id="apiKey" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim()"/>
-      <small style="color:#6b7280" id="lblApiHint"></small>
+      <div class="rw">
+        <input type="text" id="apiKey" style="font-family:monospace;font-size:.88rem" placeholder="Rebrickable API-Key" oninput="localStorage.rb_api_key=this.value.trim();apiSt.textContent=''"/>
+        <button class="bbl" id="btnChkApi" onclick="checkApiKey()"></button>
+      </div>
+      <small style="color:#6b7280"><span id="lblApiHint"></span> (<a href="https://rebrickable.com" target="_blank" rel="noopener" id="lnkApiGet" style="color:#2563eb"></a>)</small>
+      <div id="apiSt" style="font-size:.8rem;color:#6b7280"></div>
     </div>
   </div>
 </div>
