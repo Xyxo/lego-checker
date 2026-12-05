@@ -53,3 +53,5 @@ button{padding:9px 12px;border:none;border-radius:8px;font-weight:600;cursor:poi
 .pk-it:hover{border-color:#059669;background:#f0fdf4}
 .pk-it img{width:46px;height:46px;object-fit:contain}
 .pk-bdg{font-size:.72rem;background:#e0e7ff;color:#3730a3;padding:2px 7px;border-radius:99px;font-weight:700;margin-bottom:4px}
+.cd img{cursor:zoom-in}
+
